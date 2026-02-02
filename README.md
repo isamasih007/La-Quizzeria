@@ -61,10 +61,9 @@ An AI-driven exam platform that enhances academic integrity by detecting cheatin
 
 ## 👨‍💻 Contributors
 
+- **Abhay Rawat**
 - **Rishabh Jain** 
-- **Ark mani**
-- **Prateek yadav**
-- **Parth somani**
+
 
 ---
 
