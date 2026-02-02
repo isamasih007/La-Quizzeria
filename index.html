@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz - Start Exam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css">
+    <!-- Replace FontAwesome kit with reliable CDN link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .start-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--primary-color, #3498db);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .camera-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        #camera-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .camera-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .camera-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .camera-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .main-btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-record {
+            background-color: var(--warning-color, #f39c12);
+            color: white;
+        }
+
+        .btn-record:hover {
+            background-color: #d35400;
+        }
+
+        .btn-start {
+            background-color: var(--success-color, #27ae60);
+            color: white;
+        }
+
+        .btn-start:hover {
+            background-color: #219653;
+        }
+
+        .exam-info {
+            background-color: var(--light-color, #f8f9fa);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .exam-info h2 {
+            margin-bottom: 15px;
+            color: var(--dark-color, #343a40);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color, #dee2e6);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .requirements {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color, #dee2e6);
+        }
+
+        .requirements h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color, #343a40);
+        }
+
+        .requirement-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .requirement-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .requirement-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color, #27ae60);
+        }
+
+        .recording-indicator {
+            display: none;
+            background-color: var(--danger-color, #dc3545);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="start-container">
+        <div class="header">
+            <h1>Programming Fundamentals - Midterm Exam</h1>
+            <p>Please complete the pre-exam checklist before starting</p>
+        </div>
+
+        <div class="content">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="camera-container">
+                        <video id="camera-feed" autoplay muted></video>
+                        <div class="camera-overlay">
+                            <span id="camera-status">Camera ready</span>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="camera-btn" id="mute-btn">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button class="camera-btn" id="video-btn">
+                                <i class="fa-solid fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="exam-info">
+                        <h2>Exam Details</h2>
+                        <div class="info-item">
+                            <span>Student:</span>
+                            <span>John Doe (STU12345)</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Duration:</span>
+                            <span>90 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Total Questions:</span>
+                            <span>30</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Total Marks:</span>
+                            <span>100</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Passing Score:</span>
+                            <span>60%</span>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="record-btn" class="main-btn btn-record">Record Voice Sample</button>
+                        <div id="recording-indicator" class="recording-indicator">Recording...</div>
+                        <button id="start-btn" class="main-btn btn-start" disabled>Start Exam</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirements">
+                <h3>System Requirements & Rules</h3>
+                <ul class="requirement-list">
+                    <li>Your camera and microphone must be enabled throughout the exam</li>
+                    <li>Leaving the exam tab will result in penalties</li>
+                    <li>Record a voice sample for identity verification</li>
+                    <li>Your face must be clearly visible in the camera</li>
+                    <li>No additional applications or browser tabs should be open</li>
+                    <li>Ensure you have a stable internet connection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cameraFeed = document.getElementById('camera-feed');
+            const recordBtn = document.getElementById('record-btn');
+            const startBtn = document.getElementById('start-btn');
+            const recordingIndicator = document.getElementById('recording-indicator');
+            const cameraStatus = document.getElementById('camera-status');
+            
+            // Initialize camera
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                    .then(function(stream) {
+                        cameraFeed.srcObject = stream;
+                        cameraStatus.textContent = 'Camera active';
+                    })
+                    .catch(function(error) {
+                        cameraStatus.textContent = 'Camera error';
+                        alert('Unable to access camera. Please enable camera access to continue.');
+                        console.error('Error accessing media devices:', error);
+                    });
+            }
+            
+            // Handle voice recording
+            let isRecording = false;
+            
+            recordBtn.addEventListener('click', function() {
+                if (!isRecording) {
+                    // Start recording
+                    isRecording = true;
+                    recordBtn.textContent = 'Stop Recording';
+                    recordingIndicator.style.display = 'inline-block';
+                    
+                    // Simulate recording for 5 seconds
+                    setTimeout(function() {
+                        isRecording = false;
+                        recordBtn.textContent = 'Voice Sample Recorded';
+                        recordingIndicator.style.display = 'none';
+                        recordBtn.disabled = true;
+                        
+                        // Enable the start exam button
+                        startBtn.disabled = false;
+                    }, 5000);
+                } else {
+                    // Stop recording
+                    isRecording = false;
+                    recordBtn.textContent = 'Record Voice Sample';
+                    recordingIndicator.style.display = 'none';
+                }
+            });
+            
+            // Handle start exam button
+            startBtn.addEventListener('click', function() {
+                // Redirect to the exam page
+                window.location.href = 'exam.html';
+            });
+            
+            // Camera control buttons (for demonstration)
+            document.getElementById('mute-btn').addEventListener('click', function() {
+                alert('Microphone muted/unmuted');
+            });
+            
+            document.getElementById('video-btn').addEventListener('click', function() {
+                alert('Camera turned off/on');
+            });
+        });
+    </script>
+</body>
+</html>

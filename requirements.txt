@@ -1,0 +1,12 @@
+Flask==2.2.5
+Flask-Login==0.6.2
+Flask-Migrate==4.0.4
+Flask-SQLAlchemy==3.0.3
+Flask-Bcrypt==1.0.1
+mysqlclient==2.1.1
+pymysql==1.1.0
+ultralytics==8.0.228
+opencv-python-headless==4.7.0.72
+pygetwindow==0.0.9
+mss==6.1.0
+numpy>=1.24.0  # Flexible, or numpy==2.0.1 for specific
